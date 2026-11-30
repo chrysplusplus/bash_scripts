@@ -1,0 +1,93 @@
+#!/usr/bin/env -S lua -i
+package.path = "./?;./lua/?.lua;./lua/?/init.lua"
+
+_PROMPT = "cwiki> "
+DEBUG = true
+
+stream = require "cwiki.stream"
+util   = require "cwiki.util"
+yaml   = require "cwiki.yaml"
+
+function reload_module(modname)
+  package.loaded[modname] = nil
+  return require(modname)
+end
+
+date = os.date("%Y-%m-%d %T")
+
+function command_metatable(tostring_msg)
+  local tostring_fn
+  if not tostring_msg then
+    tostring_fn = function (t)
+      return tostring(t.fn())
+    end
+  elseif type(tostring_msg) == "string" then
+    tostring_fn = function (t)
+      t.fn()
+      return tostring_msg
+    end
+  elseif type(tostring_msg) == "function" then
+    tostring_fn = function (t)
+      t.fn()
+      return tostring_msg(t)
+    end
+  else
+    error(string.format("Invalid type %s of tostring_msg for command", type(tostring_msg)))
+  end
+
+  local call_fn = function (t, ...)
+    t.fn(...)
+  end
+
+  return { __tostring = tostring_fn, __call = call_fn }
+end
+
+function cmd(fn, tostring_msg)
+  return setmetatable({ fn = fn }, command_metatable(tostring_msg))
+end
+
+reload = cmd(function()
+  debug.sethook()
+  reload_module "repl"
+  stream = reload_module "cwiki.stream"
+  util   = reload_module "cwiki.util"
+  yaml   = reload_module "cwiki.yaml"
+end, "Reloaded!")
+
+trace = cmd(function ()
+  debug.sethook(function(_, line) print(string.format("%s:%s", debug.getinfo(2).short_src, line)) end, "l")
+end, "Tracing...")
+
+s = ""
+t = yaml.Tokeniser:new(s)
+
+new = cmd(function (s_)
+  s = s_ or s
+  t = yaml.Tokeniser:new(s)
+end, function (...) return s end)
+
+advance = cmd(function ()
+  return yaml.print_token(t:next())
+end)
+
+advance_until_done = cmd(function ()
+  print(s)
+  local token = t:next()
+  while token do
+    print(yaml.print_token(token))
+    token = t:next()
+  end
+end, "Done!")
+
+block = cmd(function ()
+  t:use_block_context()
+end, "Block context")
+
+flow = cmd(function ()
+  t:use_flow_context()
+end, "Flow context")
+
+folded = cmd(function ()
+  t:use_folded_context()
+end, "Folded context")
+
