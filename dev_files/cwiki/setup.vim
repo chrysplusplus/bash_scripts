@@ -18,9 +18,12 @@ function! s:init_env()
   command! DeinitEnv call g:cwiki_setup_restore.deinit()
   command! Repl execute "keepalt new term://./repl"
   command! -nargs=? -complete=custom,<SID>run_tests_complete RunTests call <SID>run_tests(<q-args>)
+  command! ReloadPlugin runtime plugin/cwiki.lua
 
-  highlight CwikiTestPassed guifg=green
-  highlight CwikiTestFailed guifg=red
+  ReloadPlugin
+
+  highlight CwikiTestPassed ctermfg=green guifg=green
+  highlight CwikiTestFailed ctermfg=red guifg=red
 
   let d.deinit = function("s:deinit_env")
 
