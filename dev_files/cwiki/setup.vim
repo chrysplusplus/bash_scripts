@@ -9,7 +9,7 @@ function! s:init_env()
   let d = {}
 
   let d.runtimepath = &runtimepath
-  let &runtimepath = '/home/chris/lua/cwiki,' .. &runtimepath
+  let &runtimepath = '~/lua/cwiki,' .. &runtimepath
 
   let d.path = &path
   let &path = &path .. ',lua/cwiki/,tests/'
