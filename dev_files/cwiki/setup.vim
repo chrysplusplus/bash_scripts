@@ -25,6 +25,17 @@ function! s:init_env()
   highlight CwikiTestPassed ctermfg=green guifg=green
   highlight CwikiTestFailed ctermfg=red guifg=red
 
+  lua <<
+  require "cwiki".setup{
+    registered_wikis = {
+      {
+        name = "Example Wiki",
+        path = "~/lua/cwiki/example/",
+      },
+    },
+  }
+.
+
   let d.deinit = function("s:deinit_env")
 
   let g:cwiki_setup_restore = d
