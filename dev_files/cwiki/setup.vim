@@ -5,6 +5,28 @@ if exists("g:cwiki_setup_done")
   finish
 endif
 
+function! s:reload_cwiki_environment()
+  lua <<
+  if CwikiGlobalState then
+    CwikiGlobalState = nil
+  end
+  require "cwiki".setup{
+    registered_wikis = {
+      {
+        name = "Example Wiki",
+        path = "~/lua/cwiki/example/",
+      },
+    },
+  }
+.
+endfunction
+
+function! s:unload_cwiki_environment()
+  lua <<
+  CwikiGlobalState = nil
+.
+endfunction
+
 function! s:init_env()
   let d = {}
 
@@ -19,22 +41,13 @@ function! s:init_env()
   command! Repl execute "keepalt new term://./repl"
   command! -nargs=? -complete=custom,<SID>run_tests_complete RunTests call <SID>run_tests(<q-args>)
   command! ReloadPlugin runtime plugin/cwiki.lua
+  command! ReloadEnv call <SID>reload_cwiki_environment()
 
   ReloadPlugin
+  ReloadEn
 
   highlight CwikiTestPassed ctermfg=green guifg=green
   highlight CwikiTestFailed ctermfg=red guifg=red
-
-  lua <<
-  require "cwiki".setup{
-    registered_wikis = {
-      {
-        name = "Example Wiki",
-        path = "~/lua/cwiki/example/",
-      },
-    },
-  }
-.
 
   let d.deinit = function("s:deinit_env")
 
@@ -88,8 +101,8 @@ function! s:deinit_env() dict
 
   unlet g:cwiki_setup_restore
   unlet g:cwiki_setup_done
-  unlet g:run_test_bufnr = 0
-  unlet g:run_test_winid = 0
+  unlet g:run_test_bufnr
+  unlet g:run_test_winid
 endfunction
 
 call s:init_env()

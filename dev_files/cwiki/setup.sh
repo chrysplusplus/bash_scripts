@@ -18,6 +18,6 @@ done
 if (( $clean )); then
   nvim -u NORC -S setup.vim
 else
-  nvim -S setup.vim
+  nvim -S setup.lua
 fi
 
