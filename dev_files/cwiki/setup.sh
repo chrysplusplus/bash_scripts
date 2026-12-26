@@ -16,7 +16,7 @@ while (( $# > 0 )); do
 done
 
 if (( $clean )); then
-  nvim -u NORC -S setup.vim
+  nvim -u NORC -S setup.lua
 else
   nvim -S setup.lua
 fi
