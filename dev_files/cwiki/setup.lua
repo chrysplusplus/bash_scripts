@@ -29,6 +29,10 @@ function reload_cwiki_environment()
         name = "Example Wiki",
         path = "~/lua/cwiki/example",
       },
+      {
+        name = "Example Wiki 2",
+        path = "~/lua/cwiki/example_2",
+      },
     },
   }
 end
@@ -37,4 +41,12 @@ vim.opt.runtimepath:prepend{ "~/lua/cwiki", }
 vim.opt.path:append{ "lua/cwiki/", "tests/", }
 vim.api.nvim_create_user_command("ReloadEnv", reload_cwiki_environment, { desc = "Reload dev environment", })
 reload_cwiki_environment()
+
+if vim.fn.exists(":PearTreeEnable") then
+  vim.cmd([[
+  augroup cwiki_dev_ft_cwiki
+    autocmd!
+    autocmd FileType cwiki let b:pear_tree_map_special_keys = 0
+  augroup END]])
+end
 
