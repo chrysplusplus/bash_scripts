@@ -4,10 +4,14 @@ if CwikiDevEnv then
   return
 end
 
+-- global test flags
+CWIKI_TEST_SCAN_MARKS_FILE_COVERAGE = true
+
 KNOWN_LUA_MODULES = {
   "cwiki",
   "cwiki.common",
   "cwiki.config",
+  "cwiki.marks",
   "cwiki.stream",
   "cwiki.util",
   "cwiki.yaml",
@@ -35,6 +39,11 @@ function reload_cwiki_environment()
       },
     },
   }
+end
+
+if vim.env.CWIKI_DEV_ONLY then
+  vim.opt.path:append{ "lua/cwiki/", "tests/", }
+  return
 end
 
 vim.opt.runtimepath:prepend{ "~/lua/cwiki", }

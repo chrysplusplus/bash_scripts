@@ -7,6 +7,7 @@ DEBUG = true
 stream = require "cwiki.stream"
 util   = require "cwiki.util"
 yaml   = require "cwiki.yaml"
+marks  = require "cwiki.marks"
 
 function reload_module(modname)
   package.loaded[modname] = nil
@@ -52,6 +53,7 @@ reload = cmd(function()
   stream = reload_module "cwiki.stream"
   util   = reload_module "cwiki.util"
   yaml   = reload_module "cwiki.yaml"
+  marks  = reload_module "cwiki.marks"
 end, "Reloaded!")
 
 trace = cmd(function ()
