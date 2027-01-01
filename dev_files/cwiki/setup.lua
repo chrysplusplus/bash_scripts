@@ -51,6 +51,8 @@ vim.opt.path:append{ "lua/cwiki/", "tests/", }
 vim.api.nvim_create_user_command("ReloadEnv", reload_cwiki_environment, { desc = "Reload dev environment", })
 reload_cwiki_environment()
 
+vim.keymap.set("n", "<Leader>ww", "<Plug>(CwikiSelectWiki)", { desc = "Select a wiki to open from the list of registered wikis" })
+
 if vim.fn.exists(":PearTreeEnable") then
   vim.cmd([[
   augroup cwiki_dev_ft_cwiki
